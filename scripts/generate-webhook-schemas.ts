@@ -363,6 +363,12 @@ function generateInterfaceSchema(
       schema += '.optional()';
     }
 
+    // GitHub omits organization custom properties on personal repositories.
+    // Preserve Octokit's required record on output and validate supplied values.
+    if (declaration.getName() === 'Repository' && propName === 'custom_properties') {
+      schema += '.default({})';
+    }
+
     // Use double quotes to match TypeScript conventions
     const needsQuotes = /[^a-zA-Z0-9_$]/.test(propName) || /^\d/.test(propName);
     const key = needsQuotes ? `"${propName}"` : propName;
