@@ -6,6 +6,7 @@
 import type { PullRequestReviewCommentDeletedEvent as PullRequestReviewCommentDeletedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   LabelSchema,
@@ -109,5 +110,5 @@ export type PullRequestReviewCommentDeletedEvent =
 export function isPullRequestReviewCommentDeletedEvent(
   value: unknown,
 ): value is PullRequestReviewCommentDeletedEvent {
-  return PullRequestReviewCommentDeletedEventSchema.safeParse(value).success;
+  return matchesSchema(PullRequestReviewCommentDeletedEventSchema, value);
 }

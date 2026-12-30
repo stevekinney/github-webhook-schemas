@@ -6,6 +6,7 @@
 import type { DependabotAlertDismissedEvent as DependabotAlertDismissedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   DependabotAlertSchema,
   InstallationLiteSchema,
@@ -41,5 +42,5 @@ export type DependabotAlertDismissedEvent = DependabotAlertDismissedEventOctokit
 export function isDependabotAlertDismissedEvent(
   value: unknown,
 ): value is DependabotAlertDismissedEvent {
-  return DependabotAlertDismissedEventSchema.safeParse(value).success;
+  return matchesSchema(DependabotAlertDismissedEventSchema, value);
 }

@@ -6,6 +6,7 @@
 import type { SimplePullRequest as SimplePullRequestOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
 import { LabelSchema } from './label.js';
 import { LinkSchema } from './link.js';
 import { MilestoneSchema } from './milestone.js';
@@ -93,5 +94,5 @@ export const SimplePullRequestSchema = z.object({
 export type SimplePullRequest = SimplePullRequestOctokit;
 
 export function isSimplePullRequest(value: unknown): value is SimplePullRequest {
-  return SimplePullRequestSchema.safeParse(value).success;
+  return matchesSchema(SimplePullRequestSchema, value);
 }

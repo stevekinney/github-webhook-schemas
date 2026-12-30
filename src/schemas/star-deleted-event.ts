@@ -6,6 +6,7 @@
 import type { StarDeletedEvent as StarDeletedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -25,5 +26,5 @@ export const StarDeletedEventSchema = z.object({
 export type StarDeletedEvent = StarDeletedEventOctokit;
 
 export function isStarDeletedEvent(value: unknown): value is StarDeletedEvent {
-  return StarDeletedEventSchema.safeParse(value).success;
+  return matchesSchema(StarDeletedEventSchema, value);
 }

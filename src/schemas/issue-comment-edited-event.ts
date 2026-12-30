@@ -6,6 +6,7 @@
 import type { IssueCommentEditedEvent as IssueCommentEditedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   IssueCommentSchema,
@@ -45,5 +46,5 @@ export type IssueCommentEditedEvent = IssueCommentEditedEventOctokit;
 export function isIssueCommentEditedEvent(
   value: unknown,
 ): value is IssueCommentEditedEvent {
-  return IssueCommentEditedEventSchema.safeParse(value).success;
+  return matchesSchema(IssueCommentEditedEventSchema, value);
 }

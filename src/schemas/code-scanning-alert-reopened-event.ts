@@ -6,6 +6,7 @@
 import type { CodeScanningAlertReopenedEvent as CodeScanningAlertReopenedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   AlertInstanceSchema,
   GitHubOrgSchema,
@@ -68,5 +69,5 @@ export type CodeScanningAlertReopenedEvent = CodeScanningAlertReopenedEventOctok
 export function isCodeScanningAlertReopenedEvent(
   value: unknown,
 ): value is CodeScanningAlertReopenedEvent {
-  return CodeScanningAlertReopenedEventSchema.safeParse(value).success;
+  return matchesSchema(CodeScanningAlertReopenedEventSchema, value);
 }

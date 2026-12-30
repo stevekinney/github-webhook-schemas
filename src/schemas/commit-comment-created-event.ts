@@ -6,6 +6,7 @@
 import type { CommitCommentCreatedEvent as CommitCommentCreatedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -50,5 +51,5 @@ export type CommitCommentCreatedEvent = CommitCommentCreatedEventOctokit;
 export function isCommitCommentCreatedEvent(
   value: unknown,
 ): value is CommitCommentCreatedEvent {
-  return CommitCommentCreatedEventSchema.safeParse(value).success;
+  return matchesSchema(CommitCommentCreatedEventSchema, value);
 }

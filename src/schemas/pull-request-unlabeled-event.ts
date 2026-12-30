@@ -6,6 +6,7 @@
 import type { PullRequestUnlabeledEvent as PullRequestUnlabeledEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   LabelSchema,
@@ -31,5 +32,5 @@ export type PullRequestUnlabeledEvent = PullRequestUnlabeledEventOctokit;
 export function isPullRequestUnlabeledEvent(
   value: unknown,
 ): value is PullRequestUnlabeledEvent {
-  return PullRequestUnlabeledEventSchema.safeParse(value).success;
+  return matchesSchema(PullRequestUnlabeledEventSchema, value);
 }

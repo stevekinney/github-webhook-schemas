@@ -6,6 +6,8 @@
 import type { SecurityAdvisoryCwes as SecurityAdvisoryCwesOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
+
 export const SecurityAdvisoryCwesSchema = z.object({
   cwe_id: z.string(),
   name: z.string(),
@@ -14,5 +16,5 @@ export const SecurityAdvisoryCwesSchema = z.object({
 export type SecurityAdvisoryCwes = SecurityAdvisoryCwesOctokit;
 
 export function isSecurityAdvisoryCwes(value: unknown): value is SecurityAdvisoryCwes {
-  return SecurityAdvisoryCwesSchema.safeParse(value).success;
+  return matchesSchema(SecurityAdvisoryCwesSchema, value);
 }

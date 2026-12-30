@@ -6,6 +6,7 @@
 import type { MilestoneOpenedEvent as MilestoneOpenedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   MilestoneSchema,
@@ -31,5 +32,5 @@ export const MilestoneOpenedEventSchema = z.object({
 export type MilestoneOpenedEvent = MilestoneOpenedEventOctokit;
 
 export function isMilestoneOpenedEvent(value: unknown): value is MilestoneOpenedEvent {
-  return MilestoneOpenedEventSchema.safeParse(value).success;
+  return matchesSchema(MilestoneOpenedEventSchema, value);
 }

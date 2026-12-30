@@ -6,6 +6,8 @@
 import type { SecretScanningLocationCommit as SecretScanningLocationCommitOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
+
 export const SecretScanningLocationCommitSchema = z.object({
   path: z.string(),
   start_line: z.number(),
@@ -23,5 +25,5 @@ export type SecretScanningLocationCommit = SecretScanningLocationCommitOctokit;
 export function isSecretScanningLocationCommit(
   value: unknown,
 ): value is SecretScanningLocationCommit {
-  return SecretScanningLocationCommitSchema.safeParse(value).success;
+  return matchesSchema(SecretScanningLocationCommitSchema, value);
 }

@@ -6,6 +6,8 @@
 import type { SecretScanningLocationIssueComment as SecretScanningLocationIssueCommentOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
+
 export const SecretScanningLocationIssueCommentSchema = z.object({
   issue_comment_url: z.string(),
 }) satisfies z.ZodType<SecretScanningLocationIssueCommentOctokit>;
@@ -16,5 +18,5 @@ export type SecretScanningLocationIssueComment =
 export function isSecretScanningLocationIssueComment(
   value: unknown,
 ): value is SecretScanningLocationIssueComment {
-  return SecretScanningLocationIssueCommentSchema.safeParse(value).success;
+  return matchesSchema(SecretScanningLocationIssueCommentSchema, value);
 }

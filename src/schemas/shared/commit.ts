@@ -6,6 +6,7 @@
 import type { Commit as CommitOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
 import { CommitterSchema } from './committer.js';
 
 export const CommitSchema = z.object({
@@ -25,5 +26,5 @@ export const CommitSchema = z.object({
 export type Commit = CommitOctokit;
 
 export function isCommit(value: unknown): value is Commit {
-  return CommitSchema.safeParse(value).success;
+  return matchesSchema(CommitSchema, value);
 }

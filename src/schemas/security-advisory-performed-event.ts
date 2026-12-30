@@ -6,6 +6,8 @@
 import type { SecurityAdvisoryPerformedEvent as SecurityAdvisoryPerformedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
+
 export const SecurityAdvisoryPerformedEventSchema = z.object({
   action: z.literal('performed'),
   security_advisory: z.object({
@@ -61,5 +63,5 @@ export type SecurityAdvisoryPerformedEvent = SecurityAdvisoryPerformedEventOctok
 export function isSecurityAdvisoryPerformedEvent(
   value: unknown,
 ): value is SecurityAdvisoryPerformedEvent {
-  return SecurityAdvisoryPerformedEventSchema.safeParse(value).success;
+  return matchesSchema(SecurityAdvisoryPerformedEventSchema, value);
 }

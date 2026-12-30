@@ -363,6 +363,12 @@ function generateInterfaceSchema(
       schema += '.optional()';
     }
 
+    // GitHub omits organization custom properties on personal repositories.
+    // Preserve Octokit's required record on output and validate supplied values.
+    if (declaration.getName() === 'Repository' && propName === 'custom_properties') {
+      schema += '.default({})';
+    }
+
     // Use double quotes to match TypeScript conventions
     const needsQuotes = /[^a-zA-Z0-9_$]/.test(propName) || /^\d/.test(propName);
     const key = needsQuotes ? `"${propName}"` : propName;
@@ -453,7 +459,10 @@ async function generateSharedSchemas(sourceFile: SourceFile): Promise<void> {
     const deps = dependencyGraph.get(typeName) || new Set();
     const fileName = kebabCase(typeName);
 
-    const imports = [`import { z } from 'zod';`];
+    const imports = [
+      `import { z } from 'zod';`,
+      `import { matchesSchema } from '../../matches-schema.js';`,
+    ];
     const importedDeps = [...deps].filter(
       (d) => d !== typeName && generatedSharedTypes.has(d),
     );
@@ -476,7 +485,7 @@ export const ${typeName}Schema = ${schemaCode} satisfies z.ZodType<${typeName}Oc
 export type ${typeName} = ${typeName}Octokit;
 
 export function is${typeName}(value: unknown): value is ${typeName} {
-  return ${typeName}Schema.safeParse(value).success;
+  return matchesSchema(${typeName}Schema, value);
 }
 `;
 
@@ -518,7 +527,10 @@ async function generateEventSchemas(sourceFile: SourceFile): Promise<string[]> {
     const deps = getSharedTypeDependencies(schemaCode);
 
     // Generate imports
-    const imports = [`import { z } from 'zod';`];
+    const imports = [
+      `import { z } from 'zod';`,
+      `import { matchesSchema } from '../matches-schema.js';`,
+    ];
     if (deps.size > 0) {
       const depImports = [...deps]
         .sort()
@@ -541,7 +553,7 @@ export const ${eventName}Schema = ${schemaCode} satisfies z.ZodType<${eventName}
 export type ${eventName} = ${eventName}Octokit;
 
 export function is${eventName}(value: unknown): value is ${eventName} {
-  return ${eventName}Schema.safeParse(value).success;
+  return matchesSchema(${eventName}Schema, value);
 }
 `;
 

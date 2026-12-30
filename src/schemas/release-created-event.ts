@@ -6,6 +6,7 @@
 import type { ReleaseCreatedEvent as ReleaseCreatedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -26,5 +27,5 @@ export const ReleaseCreatedEventSchema = z.object({
 export type ReleaseCreatedEvent = ReleaseCreatedEventOctokit;
 
 export function isReleaseCreatedEvent(value: unknown): value is ReleaseCreatedEvent {
-  return ReleaseCreatedEventSchema.safeParse(value).success;
+  return matchesSchema(ReleaseCreatedEventSchema, value);
 }

@@ -6,6 +6,7 @@
 import type { MetaDeletedEvent as MetaDeletedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import { RepositorySchema, UserSchema } from './shared/index.js';
 
 export const MetaDeletedEventSchema = z.object({
@@ -89,5 +90,5 @@ export const MetaDeletedEventSchema = z.object({
 export type MetaDeletedEvent = MetaDeletedEventOctokit;
 
 export function isMetaDeletedEvent(value: unknown): value is MetaDeletedEvent {
-  return MetaDeletedEventSchema.safeParse(value).success;
+  return matchesSchema(MetaDeletedEventSchema, value);
 }

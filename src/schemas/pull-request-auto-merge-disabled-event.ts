@@ -6,6 +6,7 @@
 import type { PullRequestAutoMergeDisabledEvent as PullRequestAutoMergeDisabledEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -30,5 +31,5 @@ export type PullRequestAutoMergeDisabledEvent = PullRequestAutoMergeDisabledEven
 export function isPullRequestAutoMergeDisabledEvent(
   value: unknown,
 ): value is PullRequestAutoMergeDisabledEvent {
-  return PullRequestAutoMergeDisabledEventSchema.safeParse(value).success;
+  return matchesSchema(PullRequestAutoMergeDisabledEventSchema, value);
 }

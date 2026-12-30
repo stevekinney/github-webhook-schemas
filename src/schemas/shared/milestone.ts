@@ -6,6 +6,7 @@
 import type { Milestone as MilestoneOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
 import { UserSchema } from './user.js';
 
 export const MilestoneSchema = z.object({
@@ -30,5 +31,5 @@ export const MilestoneSchema = z.object({
 export type Milestone = MilestoneOctokit;
 
 export function isMilestone(value: unknown): value is Milestone {
-  return MilestoneSchema.safeParse(value).success;
+  return matchesSchema(MilestoneSchema, value);
 }

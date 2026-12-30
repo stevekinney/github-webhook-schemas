@@ -6,6 +6,7 @@
 import type { MergeGroupChecksRequestedEvent as MergeGroupChecksRequestedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -46,5 +47,5 @@ export type MergeGroupChecksRequestedEvent = MergeGroupChecksRequestedEventOctok
 export function isMergeGroupChecksRequestedEvent(
   value: unknown,
 ): value is MergeGroupChecksRequestedEvent {
-  return MergeGroupChecksRequestedEventSchema.safeParse(value).success;
+  return matchesSchema(MergeGroupChecksRequestedEventSchema, value);
 }

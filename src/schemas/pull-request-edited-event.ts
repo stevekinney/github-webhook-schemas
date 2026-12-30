@@ -6,6 +6,7 @@
 import type { PullRequestEditedEvent as PullRequestEditedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -51,5 +52,5 @@ export type PullRequestEditedEvent = PullRequestEditedEventOctokit;
 export function isPullRequestEditedEvent(
   value: unknown,
 ): value is PullRequestEditedEvent {
-  return PullRequestEditedEventSchema.safeParse(value).success;
+  return matchesSchema(PullRequestEditedEventSchema, value);
 }

@@ -6,6 +6,7 @@
 import type { BranchProtectionConfigurationEnabledEvent as BranchProtectionConfigurationEnabledEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -27,5 +28,5 @@ export type BranchProtectionConfigurationEnabledEvent =
 export function isBranchProtectionConfigurationEnabledEvent(
   value: unknown,
 ): value is BranchProtectionConfigurationEnabledEvent {
-  return BranchProtectionConfigurationEnabledEventSchema.safeParse(value).success;
+  return matchesSchema(BranchProtectionConfigurationEnabledEventSchema, value);
 }

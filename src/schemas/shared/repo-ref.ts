@@ -6,6 +6,8 @@
 import type { RepoRef as RepoRefOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
+
 export const RepoRefSchema = z.object({
   id: z.number(),
   url: z.string(),
@@ -15,5 +17,5 @@ export const RepoRefSchema = z.object({
 export type RepoRef = RepoRefOctokit;
 
 export function isRepoRef(value: unknown): value is RepoRef {
-  return RepoRefSchema.safeParse(value).success;
+  return matchesSchema(RepoRefSchema, value);
 }

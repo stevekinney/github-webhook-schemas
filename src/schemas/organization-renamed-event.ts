@@ -6,6 +6,7 @@
 import type { OrganizationRenamedEvent as OrganizationRenamedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -29,5 +30,5 @@ export type OrganizationRenamedEvent = OrganizationRenamedEventOctokit;
 export function isOrganizationRenamedEvent(
   value: unknown,
 ): value is OrganizationRenamedEvent {
-  return OrganizationRenamedEventSchema.safeParse(value).success;
+  return matchesSchema(OrganizationRenamedEventSchema, value);
 }

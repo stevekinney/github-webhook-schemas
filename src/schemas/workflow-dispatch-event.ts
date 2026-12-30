@@ -6,6 +6,7 @@
 import type { WorkflowDispatchEvent as WorkflowDispatchEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -26,5 +27,5 @@ export const WorkflowDispatchEventSchema = z.object({
 export type WorkflowDispatchEvent = WorkflowDispatchEventOctokit;
 
 export function isWorkflowDispatchEvent(value: unknown): value is WorkflowDispatchEvent {
-  return WorkflowDispatchEventSchema.safeParse(value).success;
+  return matchesSchema(WorkflowDispatchEventSchema, value);
 }

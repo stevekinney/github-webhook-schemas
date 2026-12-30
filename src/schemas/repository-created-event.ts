@@ -6,6 +6,7 @@
 import type { RepositoryCreatedEvent as RepositoryCreatedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -26,5 +27,5 @@ export type RepositoryCreatedEvent = RepositoryCreatedEventOctokit;
 export function isRepositoryCreatedEvent(
   value: unknown,
 ): value is RepositoryCreatedEvent {
-  return RepositoryCreatedEventSchema.safeParse(value).success;
+  return matchesSchema(RepositoryCreatedEventSchema, value);
 }

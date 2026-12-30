@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Project } from 'ts-morph';
 import { z } from 'zod';
 
-import * as SharedSchemas from './index.js';
+import * as SharedSchemas from './schemas/shared/index.js';
 
 type ZodSchema = z.ZodTypeAny;
 

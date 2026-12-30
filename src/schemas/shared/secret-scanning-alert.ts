@@ -6,6 +6,7 @@
 import type { SecretScanningAlert as SecretScanningAlertOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
 import { UserSchema } from './user.js';
 
 export const SecretScanningAlertSchema = z.object({
@@ -41,5 +42,5 @@ export const SecretScanningAlertSchema = z.object({
 export type SecretScanningAlert = SecretScanningAlertOctokit;
 
 export function isSecretScanningAlert(value: unknown): value is SecretScanningAlert {
-  return SecretScanningAlertSchema.safeParse(value).success;
+  return matchesSchema(SecretScanningAlertSchema, value);
 }

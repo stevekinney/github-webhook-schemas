@@ -6,6 +6,7 @@
 import type { Repository as RepositoryOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
 import { LicenseSchema } from './license.js';
 import { UserSchema } from './user.js';
 
@@ -113,14 +114,13 @@ export const RepositorySchema = z.object({
     .optional(),
   public: z.union([z.literal(false), z.literal(true)]).optional(),
   organization: z.string().optional(),
-  custom_properties: z.record(
-    z.string(),
-    z.union([z.string(), z.array(z.string())]).nullable(),
-  ),
+  custom_properties: z
+    .record(z.string(), z.union([z.string(), z.array(z.string())]).nullable())
+    .default({}),
 }) satisfies z.ZodType<RepositoryOctokit>;
 
 export type Repository = RepositoryOctokit;
 
 export function isRepository(value: unknown): value is Repository {
-  return RepositorySchema.safeParse(value).success;
+  return matchesSchema(RepositorySchema, value);
 }

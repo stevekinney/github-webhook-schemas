@@ -6,6 +6,7 @@
 import type { DiscussionCategoryChangedEvent as DiscussionCategoryChangedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   DiscussionCategorySchema,
   DiscussionSchema,
@@ -34,5 +35,5 @@ export type DiscussionCategoryChangedEvent = DiscussionCategoryChangedEventOctok
 export function isDiscussionCategoryChangedEvent(
   value: unknown,
 ): value is DiscussionCategoryChangedEvent {
-  return DiscussionCategoryChangedEventSchema.safeParse(value).success;
+  return matchesSchema(DiscussionCategoryChangedEventSchema, value);
 }

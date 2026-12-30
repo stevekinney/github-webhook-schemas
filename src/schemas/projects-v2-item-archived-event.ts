@@ -6,6 +6,7 @@
 import type { ProjectsV2ItemArchivedEvent as ProjectsV2ItemArchivedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -36,5 +37,5 @@ export type ProjectsV2ItemArchivedEvent = ProjectsV2ItemArchivedEventOctokit;
 export function isProjectsV2ItemArchivedEvent(
   value: unknown,
 ): value is ProjectsV2ItemArchivedEvent {
-  return ProjectsV2ItemArchivedEventSchema.safeParse(value).success;
+  return matchesSchema(ProjectsV2ItemArchivedEventSchema, value);
 }

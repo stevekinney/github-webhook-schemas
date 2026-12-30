@@ -6,6 +6,7 @@
 import type { TeamAddedToRepositoryEvent as TeamAddedToRepositoryEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -28,5 +29,5 @@ export type TeamAddedToRepositoryEvent = TeamAddedToRepositoryEventOctokit;
 export function isTeamAddedToRepositoryEvent(
   value: unknown,
 ): value is TeamAddedToRepositoryEvent {
-  return TeamAddedToRepositoryEventSchema.safeParse(value).success;
+  return matchesSchema(TeamAddedToRepositoryEventSchema, value);
 }

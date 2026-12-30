@@ -6,6 +6,8 @@
 import type { Team as TeamOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
+
 export const TeamSchema = z.object({
   name: z.string(),
   id: z.number(),
@@ -45,5 +47,5 @@ export const TeamSchema = z.object({
 export type Team = TeamOctokit;
 
 export function isTeam(value: unknown): value is Team {
-  return TeamSchema.safeParse(value).success;
+  return matchesSchema(TeamSchema, value);
 }

@@ -6,6 +6,7 @@
 import type { ForkEvent as ForkEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -28,5 +29,5 @@ export const ForkEventSchema = z.object({
 export type ForkEvent = ForkEventOctokit;
 
 export function isForkEvent(value: unknown): value is ForkEvent {
-  return ForkEventSchema.safeParse(value).success;
+  return matchesSchema(ForkEventSchema, value);
 }

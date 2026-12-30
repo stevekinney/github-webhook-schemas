@@ -6,6 +6,8 @@
 import type { ReferencedWorkflow as ReferencedWorkflowOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
+
 export const ReferencedWorkflowSchema = z.object({
   path: z.string(),
   sha: z.string(),
@@ -15,5 +17,5 @@ export const ReferencedWorkflowSchema = z.object({
 export type ReferencedWorkflow = ReferencedWorkflowOctokit;
 
 export function isReferencedWorkflow(value: unknown): value is ReferencedWorkflow {
-  return ReferencedWorkflowSchema.safeParse(value).success;
+  return matchesSchema(ReferencedWorkflowSchema, value);
 }

@@ -6,6 +6,7 @@
 import type { CheckRunCompletedEvent as CheckRunCompletedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   AppSchema,
   CheckRunDeploymentSchema,
@@ -100,5 +101,5 @@ export type CheckRunCompletedEvent = CheckRunCompletedEventOctokit;
 export function isCheckRunCompletedEvent(
   value: unknown,
 ): value is CheckRunCompletedEvent {
-  return CheckRunCompletedEventSchema.safeParse(value).success;
+  return matchesSchema(CheckRunCompletedEventSchema, value);
 }

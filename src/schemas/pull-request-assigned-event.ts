@@ -6,6 +6,7 @@
 import type { PullRequestAssignedEvent as PullRequestAssignedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -30,5 +31,5 @@ export type PullRequestAssignedEvent = PullRequestAssignedEventOctokit;
 export function isPullRequestAssignedEvent(
   value: unknown,
 ): value is PullRequestAssignedEvent {
-  return PullRequestAssignedEventSchema.safeParse(value).success;
+  return matchesSchema(PullRequestAssignedEventSchema, value);
 }

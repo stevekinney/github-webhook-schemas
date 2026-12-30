@@ -6,6 +6,7 @@
 import type { RepositoryLite as RepositoryLiteOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
 import { UserSchema } from './user.js';
 
 export const RepositoryLiteSchema = z.object({
@@ -60,5 +61,5 @@ export const RepositoryLiteSchema = z.object({
 export type RepositoryLite = RepositoryLiteOctokit;
 
 export function isRepositoryLite(value: unknown): value is RepositoryLite {
-  return RepositoryLiteSchema.safeParse(value).success;
+  return matchesSchema(RepositoryLiteSchema, value);
 }

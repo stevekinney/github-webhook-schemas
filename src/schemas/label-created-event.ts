@@ -6,6 +6,7 @@
 import type { LabelCreatedEvent as LabelCreatedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   LabelSchema,
@@ -26,5 +27,5 @@ export const LabelCreatedEventSchema = z.object({
 export type LabelCreatedEvent = LabelCreatedEventOctokit;
 
 export function isLabelCreatedEvent(value: unknown): value is LabelCreatedEvent {
-  return LabelCreatedEventSchema.safeParse(value).success;
+  return matchesSchema(LabelCreatedEventSchema, value);
 }

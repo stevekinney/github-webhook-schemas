@@ -6,6 +6,7 @@
 import type { BranchProtectionRuleCreatedEvent as BranchProtectionRuleCreatedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   BranchProtectionRuleSchema,
   InstallationLiteSchema,
@@ -28,5 +29,5 @@ export type BranchProtectionRuleCreatedEvent = BranchProtectionRuleCreatedEventO
 export function isBranchProtectionRuleCreatedEvent(
   value: unknown,
 ): value is BranchProtectionRuleCreatedEvent {
-  return BranchProtectionRuleCreatedEventSchema.safeParse(value).success;
+  return matchesSchema(BranchProtectionRuleCreatedEventSchema, value);
 }

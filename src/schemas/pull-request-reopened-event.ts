@@ -6,6 +6,7 @@
 import type { PullRequestReopenedEvent as PullRequestReopenedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -37,5 +38,5 @@ export type PullRequestReopenedEvent = PullRequestReopenedEventOctokit;
 export function isPullRequestReopenedEvent(
   value: unknown,
 ): value is PullRequestReopenedEvent {
-  return PullRequestReopenedEventSchema.safeParse(value).success;
+  return matchesSchema(PullRequestReopenedEventSchema, value);
 }

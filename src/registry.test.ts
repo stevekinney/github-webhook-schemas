@@ -1,6 +1,7 @@
 import { describe, expect, expectTypeOf, it } from 'bun:test';
 
 import {
+  createCheckSuiteCompletedEvent,
   createPullRequestClosedEvent,
   createPullRequestOpenedEvent,
   createPushEvent,
@@ -14,8 +15,43 @@ import {
   type WebhookRouteEvent,
   type WebhookRouter,
 } from './registry.js';
+import { isPullRequestOpenedEvent, isRepository } from './schemas/index.js';
 
 describe('registry', () => {
+  it('normalizes missing repository properties on personal repositories, including nested pull request repositories', () => {
+    const event = createPullRequestOpenedEvent();
+    event.pull_request.head.repo = event.repository;
+    const payload: unknown = JSON.parse(
+      JSON.stringify(event, (key, value: unknown) =>
+        key === 'custom_properties' ? undefined : value,
+      ),
+    );
+    expect(isPullRequestOpenedEvent(payload)).toBe(false);
+    expect(isWebhookEvent(payload)).toBe(false);
+    const parsed = schemas.get('pull_request').parse(payload);
+    expect(isPullRequestOpenedEvent(parsed)).toBe(true);
+    expect(isWebhookEvent(parsed)).toBe(true);
+    expect(parsed.repository.custom_properties).toEqual({});
+    expect(parsed.pull_request.base.repo.custom_properties).toEqual({});
+    expect(parsed.pull_request.head.repo?.custom_properties).toEqual({});
+  });
+
+  it('accepts check suites without custom properties but rejects malformed values', () => {
+    const event = createCheckSuiteCompletedEvent();
+    const { custom_properties: properties, ...repository } = event.repository;
+    expect(isRepository(repository)).toBe(false);
+    const schema = schemas.get('check_suite');
+    expect(schema.parse({ ...event, repository }).repository.custom_properties).toEqual(
+      {},
+    );
+    expect(
+      schema.safeParse({
+        ...event,
+        repository: { ...repository, custom_properties: { ...properties, bad: 123 } },
+      }).success,
+    ).toBe(false);
+  });
+
   it('resolves event schemas by name', () => {
     const schema = schemas.get('push');
     const result = schema.safeParse(createPushEvent());

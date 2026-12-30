@@ -6,6 +6,7 @@
 import type { DeleteEvent as DeleteEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -26,5 +27,5 @@ export const DeleteEventSchema = z.object({
 export type DeleteEvent = DeleteEventOctokit;
 
 export function isDeleteEvent(value: unknown): value is DeleteEvent {
-  return DeleteEventSchema.safeParse(value).success;
+  return matchesSchema(DeleteEventSchema, value);
 }

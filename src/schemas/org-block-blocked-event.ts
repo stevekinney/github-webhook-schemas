@@ -6,6 +6,7 @@
 import type { OrgBlockBlockedEvent as OrgBlockBlockedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -23,5 +24,5 @@ export const OrgBlockBlockedEventSchema = z.object({
 export type OrgBlockBlockedEvent = OrgBlockBlockedEventOctokit;
 
 export function isOrgBlockBlockedEvent(value: unknown): value is OrgBlockBlockedEvent {
-  return OrgBlockBlockedEventSchema.safeParse(value).success;
+  return matchesSchema(OrgBlockBlockedEventSchema, value);
 }

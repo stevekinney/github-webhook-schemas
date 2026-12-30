@@ -6,6 +6,7 @@
 import type { PingEvent as PingEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import { OrganizationSchema, RepositorySchema, UserSchema } from './shared/index.js';
 
 export const PingEventSchema = z.object({
@@ -102,5 +103,5 @@ export const PingEventSchema = z.object({
 export type PingEvent = PingEventOctokit;
 
 export function isPingEvent(value: unknown): value is PingEvent {
-  return PingEventSchema.safeParse(value).success;
+  return matchesSchema(PingEventSchema, value);
 }

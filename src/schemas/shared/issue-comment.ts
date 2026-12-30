@@ -6,6 +6,7 @@
 import type { IssueComment as IssueCommentOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
 import { AppSchema } from './app.js';
 import { ReactionsSchema } from './reactions.js';
 import { UserSchema } from './user.js';
@@ -37,5 +38,5 @@ export const IssueCommentSchema = z.object({
 export type IssueComment = IssueCommentOctokit;
 
 export function isIssueComment(value: unknown): value is IssueComment {
-  return IssueCommentSchema.safeParse(value).success;
+  return matchesSchema(IssueCommentSchema, value);
 }

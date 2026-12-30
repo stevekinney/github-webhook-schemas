@@ -6,6 +6,8 @@
 import type { PackageNugetMetadata as PackageNugetMetadataOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
+
 export const PackageNugetMetadataSchema = z.object({
   id: z.union([z.string(), z.number()]).optional(),
   name: z.string().optional(),
@@ -28,5 +30,5 @@ export const PackageNugetMetadataSchema = z.object({
 export type PackageNugetMetadata = PackageNugetMetadataOctokit;
 
 export function isPackageNugetMetadata(value: unknown): value is PackageNugetMetadata {
-  return PackageNugetMetadataSchema.safeParse(value).success;
+  return matchesSchema(PackageNugetMetadataSchema, value);
 }

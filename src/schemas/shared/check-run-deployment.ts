@@ -6,6 +6,8 @@
 import type { CheckRunDeployment as CheckRunDeploymentOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
+
 export const CheckRunDeploymentSchema = z.object({
   url: z.string(),
   id: z.number(),
@@ -23,5 +25,5 @@ export const CheckRunDeploymentSchema = z.object({
 export type CheckRunDeployment = CheckRunDeploymentOctokit;
 
 export function isCheckRunDeployment(value: unknown): value is CheckRunDeployment {
-  return CheckRunDeploymentSchema.safeParse(value).success;
+  return matchesSchema(CheckRunDeploymentSchema, value);
 }

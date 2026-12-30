@@ -6,6 +6,8 @@
 import type { ProjectColumn as ProjectColumnOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
+
 export const ProjectColumnSchema = z.object({
   url: z.string(),
   project_url: z.string(),
@@ -20,5 +22,5 @@ export const ProjectColumnSchema = z.object({
 export type ProjectColumn = ProjectColumnOctokit;
 
 export function isProjectColumn(value: unknown): value is ProjectColumn {
-  return ProjectColumnSchema.safeParse(value).success;
+  return matchesSchema(ProjectColumnSchema, value);
 }

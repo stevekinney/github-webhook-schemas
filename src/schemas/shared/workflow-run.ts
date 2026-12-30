@@ -6,6 +6,7 @@
 import type { WorkflowRun as WorkflowRunOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
 import { ReferencedWorkflowSchema } from './referenced-workflow.js';
 import { RepoRefSchema } from './repo-ref.js';
 import { RepositoryLiteSchema } from './repository-lite.js';
@@ -86,5 +87,5 @@ export const WorkflowRunSchema = z.object({
 export type WorkflowRun = WorkflowRunOctokit;
 
 export function isWorkflowRun(value: unknown): value is WorkflowRun {
-  return WorkflowRunSchema.safeParse(value).success;
+  return matchesSchema(WorkflowRunSchema, value);
 }

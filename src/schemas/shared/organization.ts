@@ -6,6 +6,8 @@
 import type { Organization as OrganizationOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
+
 export const OrganizationSchema = z.object({
   login: z.string(),
   id: z.number(),
@@ -25,5 +27,5 @@ export const OrganizationSchema = z.object({
 export type Organization = OrganizationOctokit;
 
 export function isOrganization(value: unknown): value is Organization {
-  return OrganizationSchema.safeParse(value).success;
+  return matchesSchema(OrganizationSchema, value);
 }

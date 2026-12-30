@@ -6,6 +6,7 @@
 import type { DependabotAlertReintroducedEvent as DependabotAlertReintroducedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   DependabotAlertSchema,
   GitHubOrgSchema,
@@ -28,5 +29,5 @@ export type DependabotAlertReintroducedEvent = DependabotAlertReintroducedEventO
 export function isDependabotAlertReintroducedEvent(
   value: unknown,
 ): value is DependabotAlertReintroducedEvent {
-  return DependabotAlertReintroducedEventSchema.safeParse(value).success;
+  return matchesSchema(DependabotAlertReintroducedEventSchema, value);
 }

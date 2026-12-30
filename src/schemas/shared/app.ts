@@ -6,6 +6,7 @@
 import type { App as AppOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
 import { UserSchema } from './user.js';
 
 export const AppSchema = z.object({
@@ -139,5 +140,5 @@ export const AppSchema = z.object({
 export type App = AppOctokit;
 
 export function isApp(value: unknown): value is App {
-  return AppSchema.safeParse(value).success;
+  return matchesSchema(AppSchema, value);
 }

@@ -6,6 +6,8 @@
 import type { OrganizationCustomProperty as OrganizationCustomPropertyOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
+
 export const OrganizationCustomPropertySchema = z.object({
   property_name: z.string(),
   value_type: z.union([z.literal('string'), z.literal('single_select')]),
@@ -24,5 +26,5 @@ export type OrganizationCustomProperty = OrganizationCustomPropertyOctokit;
 export function isOrganizationCustomProperty(
   value: unknown,
 ): value is OrganizationCustomProperty {
-  return OrganizationCustomPropertySchema.safeParse(value).success;
+  return matchesSchema(OrganizationCustomPropertySchema, value);
 }

@@ -6,6 +6,8 @@
 import type { CustomPropertyValue as CustomPropertyValueOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
+
 export const CustomPropertyValueSchema = z.object({
   property_name: z.string(),
   value: z.union([z.string(), z.array(z.string())]).nullable(),
@@ -14,5 +16,5 @@ export const CustomPropertyValueSchema = z.object({
 export type CustomPropertyValue = CustomPropertyValueOctokit;
 
 export function isCustomPropertyValue(value: unknown): value is CustomPropertyValue {
-  return CustomPropertyValueSchema.safeParse(value).success;
+  return matchesSchema(CustomPropertyValueSchema, value);
 }

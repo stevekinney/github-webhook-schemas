@@ -6,6 +6,7 @@
 import type { RepositoryUnarchivedEvent as RepositoryUnarchivedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -30,5 +31,5 @@ export type RepositoryUnarchivedEvent = RepositoryUnarchivedEventOctokit;
 export function isRepositoryUnarchivedEvent(
   value: unknown,
 ): value is RepositoryUnarchivedEvent {
-  return RepositoryUnarchivedEventSchema.safeParse(value).success;
+  return matchesSchema(RepositoryUnarchivedEventSchema, value);
 }

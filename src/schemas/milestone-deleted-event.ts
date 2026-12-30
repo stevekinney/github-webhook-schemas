@@ -6,6 +6,7 @@
 import type { MilestoneDeletedEvent as MilestoneDeletedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   MilestoneSchema,
@@ -26,5 +27,5 @@ export const MilestoneDeletedEventSchema = z.object({
 export type MilestoneDeletedEvent = MilestoneDeletedEventOctokit;
 
 export function isMilestoneDeletedEvent(value: unknown): value is MilestoneDeletedEvent {
-  return MilestoneDeletedEventSchema.safeParse(value).success;
+  return matchesSchema(MilestoneDeletedEventSchema, value);
 }

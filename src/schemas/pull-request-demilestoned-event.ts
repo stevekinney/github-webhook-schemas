@@ -6,6 +6,7 @@
 import type { PullRequestDemilestonedEvent as PullRequestDemilestonedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   MilestoneSchema,
@@ -35,5 +36,5 @@ export type PullRequestDemilestonedEvent = PullRequestDemilestonedEventOctokit;
 export function isPullRequestDemilestonedEvent(
   value: unknown,
 ): value is PullRequestDemilestonedEvent {
-  return PullRequestDemilestonedEventSchema.safeParse(value).success;
+  return matchesSchema(PullRequestDemilestonedEventSchema, value);
 }

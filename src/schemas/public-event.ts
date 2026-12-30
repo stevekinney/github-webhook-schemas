@@ -6,6 +6,7 @@
 import type { PublicEvent as PublicEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -27,5 +28,5 @@ export const PublicEventSchema = z.object({
 export type PublicEvent = PublicEventOctokit;
 
 export function isPublicEvent(value: unknown): value is PublicEvent {
-  return PublicEventSchema.safeParse(value).success;
+  return matchesSchema(PublicEventSchema, value);
 }

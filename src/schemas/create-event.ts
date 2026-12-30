@@ -6,6 +6,7 @@
 import type { CreateEvent as CreateEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -28,5 +29,5 @@ export const CreateEventSchema = z.object({
 export type CreateEvent = CreateEventOctokit;
 
 export function isCreateEvent(value: unknown): value is CreateEvent {
-  return CreateEventSchema.safeParse(value).success;
+  return matchesSchema(CreateEventSchema, value);
 }

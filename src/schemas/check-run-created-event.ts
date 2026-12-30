@@ -6,6 +6,7 @@
 import type { CheckRunCreatedEvent as CheckRunCreatedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   AppSchema,
   CheckRunDeploymentSchema,
@@ -103,5 +104,5 @@ export const CheckRunCreatedEventSchema = z.object({
 export type CheckRunCreatedEvent = CheckRunCreatedEventOctokit;
 
 export function isCheckRunCreatedEvent(value: unknown): value is CheckRunCreatedEvent {
-  return CheckRunCreatedEventSchema.safeParse(value).success;
+  return matchesSchema(CheckRunCreatedEventSchema, value);
 }

@@ -6,6 +6,7 @@
 import type { DeploymentWorkflowRun as DeploymentWorkflowRunOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
 import { CheckRunPullRequestSchema } from './check-run-pull-request.js';
 import { ReferencedWorkflowSchema } from './referenced-workflow.js';
 import { UserSchema } from './user.js';
@@ -55,5 +56,5 @@ export const DeploymentWorkflowRunSchema = z.object({
 export type DeploymentWorkflowRun = DeploymentWorkflowRunOctokit;
 
 export function isDeploymentWorkflowRun(value: unknown): value is DeploymentWorkflowRun {
-  return DeploymentWorkflowRunSchema.safeParse(value).success;
+  return matchesSchema(DeploymentWorkflowRunSchema, value);
 }

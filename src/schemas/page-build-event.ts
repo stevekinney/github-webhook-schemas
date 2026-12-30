@@ -6,6 +6,7 @@
 import type { PageBuildEvent as PageBuildEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -36,5 +37,5 @@ export const PageBuildEventSchema = z.object({
 export type PageBuildEvent = PageBuildEventOctokit;
 
 export function isPageBuildEvent(value: unknown): value is PageBuildEvent {
-  return PageBuildEventSchema.safeParse(value).success;
+  return matchesSchema(PageBuildEventSchema, value);
 }

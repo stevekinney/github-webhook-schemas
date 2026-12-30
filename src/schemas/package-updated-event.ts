@@ -6,6 +6,7 @@
 import type { PackageUpdatedEvent as PackageUpdatedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -144,5 +145,5 @@ export const PackageUpdatedEventSchema = z.object({
 export type PackageUpdatedEvent = PackageUpdatedEventOctokit;
 
 export function isPackageUpdatedEvent(value: unknown): value is PackageUpdatedEvent {
-  return PackageUpdatedEventSchema.safeParse(value).success;
+  return matchesSchema(PackageUpdatedEventSchema, value);
 }

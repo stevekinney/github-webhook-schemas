@@ -6,6 +6,7 @@
 import type { WorkflowJobInProgressEvent as WorkflowJobInProgressEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   DeploymentSchema,
   InstallationLiteSchema,
@@ -34,5 +35,5 @@ export type WorkflowJobInProgressEvent = WorkflowJobInProgressEventOctokit;
 export function isWorkflowJobInProgressEvent(
   value: unknown,
 ): value is WorkflowJobInProgressEvent {
-  return WorkflowJobInProgressEventSchema.safeParse(value).success;
+  return matchesSchema(WorkflowJobInProgressEventSchema, value);
 }

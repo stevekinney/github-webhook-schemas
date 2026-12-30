@@ -6,6 +6,7 @@
 import type { ReleaseUnpublishedEvent as ReleaseUnpublishedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -32,5 +33,5 @@ export type ReleaseUnpublishedEvent = ReleaseUnpublishedEventOctokit;
 export function isReleaseUnpublishedEvent(
   value: unknown,
 ): value is ReleaseUnpublishedEvent {
-  return ReleaseUnpublishedEventSchema.safeParse(value).success;
+  return matchesSchema(ReleaseUnpublishedEventSchema, value);
 }

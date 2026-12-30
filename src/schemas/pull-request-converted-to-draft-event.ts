@@ -6,6 +6,7 @@
 import type { PullRequestConvertedToDraftEvent as PullRequestConvertedToDraftEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -37,5 +38,5 @@ export type PullRequestConvertedToDraftEvent = PullRequestConvertedToDraftEventO
 export function isPullRequestConvertedToDraftEvent(
   value: unknown,
 ): value is PullRequestConvertedToDraftEvent {
-  return PullRequestConvertedToDraftEventSchema.safeParse(value).success;
+  return matchesSchema(PullRequestConvertedToDraftEventSchema, value);
 }

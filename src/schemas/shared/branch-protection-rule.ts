@@ -6,6 +6,8 @@
 import type { BranchProtectionRule as BranchProtectionRuleOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
+
 export const BranchProtectionRuleSchema = z.object({
   id: z.number(),
   repository_id: z.number(),
@@ -74,5 +76,5 @@ export const BranchProtectionRuleSchema = z.object({
 export type BranchProtectionRule = BranchProtectionRuleOctokit;
 
 export function isBranchProtectionRule(value: unknown): value is BranchProtectionRule {
-  return BranchProtectionRuleSchema.safeParse(value).success;
+  return matchesSchema(BranchProtectionRuleSchema, value);
 }

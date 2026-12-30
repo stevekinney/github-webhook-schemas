@@ -6,6 +6,7 @@
 import type { RegistryPackageUpdatedEvent as RegistryPackageUpdatedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -200,5 +201,5 @@ export type RegistryPackageUpdatedEvent = RegistryPackageUpdatedEventOctokit;
 export function isRegistryPackageUpdatedEvent(
   value: unknown,
 ): value is RegistryPackageUpdatedEvent {
-  return RegistryPackageUpdatedEventSchema.safeParse(value).success;
+  return matchesSchema(RegistryPackageUpdatedEventSchema, value);
 }

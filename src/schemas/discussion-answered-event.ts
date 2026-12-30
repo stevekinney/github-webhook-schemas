@@ -6,6 +6,7 @@
 import type { DiscussionAnsweredEvent as DiscussionAnsweredEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   DiscussionSchema,
   InstallationLiteSchema,
@@ -60,5 +61,5 @@ export type DiscussionAnsweredEvent = DiscussionAnsweredEventOctokit;
 export function isDiscussionAnsweredEvent(
   value: unknown,
 ): value is DiscussionAnsweredEvent {
-  return DiscussionAnsweredEventSchema.safeParse(value).success;
+  return matchesSchema(DiscussionAnsweredEventSchema, value);
 }

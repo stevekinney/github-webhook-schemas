@@ -6,6 +6,8 @@
 import type { MarketplacePurchase as MarketplacePurchaseOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
+
 export const MarketplacePurchaseSchema = z.object({
   account: z.object({
     type: z.string(),
@@ -35,5 +37,5 @@ export const MarketplacePurchaseSchema = z.object({
 export type MarketplacePurchase = MarketplacePurchaseOctokit;
 
 export function isMarketplacePurchase(value: unknown): value is MarketplacePurchase {
-  return MarketplacePurchaseSchema.safeParse(value).success;
+  return matchesSchema(MarketplacePurchaseSchema, value);
 }

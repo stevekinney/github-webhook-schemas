@@ -6,6 +6,8 @@
 import type { WorkflowStepCompleted as WorkflowStepCompletedOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
+
 export const WorkflowStepCompletedSchema = z.object({
   name: z.string(),
   status: z.literal('completed'),
@@ -23,5 +25,5 @@ export const WorkflowStepCompletedSchema = z.object({
 export type WorkflowStepCompleted = WorkflowStepCompletedOctokit;
 
 export function isWorkflowStepCompleted(value: unknown): value is WorkflowStepCompleted {
-  return WorkflowStepCompletedSchema.safeParse(value).success;
+  return matchesSchema(WorkflowStepCompletedSchema, value);
 }

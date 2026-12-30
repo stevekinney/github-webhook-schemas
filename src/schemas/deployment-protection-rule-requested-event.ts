@@ -6,6 +6,7 @@
 import type { DeploymentProtectionRuleRequestedEvent as DeploymentProtectionRuleRequestedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   DeploymentSchema,
   InstallationLiteSchema,
@@ -34,5 +35,5 @@ export type DeploymentProtectionRuleRequestedEvent =
 export function isDeploymentProtectionRuleRequestedEvent(
   value: unknown,
 ): value is DeploymentProtectionRuleRequestedEvent {
-  return DeploymentProtectionRuleRequestedEventSchema.safeParse(value).success;
+  return matchesSchema(DeploymentProtectionRuleRequestedEventSchema, value);
 }
