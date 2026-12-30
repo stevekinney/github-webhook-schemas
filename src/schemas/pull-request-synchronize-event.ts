@@ -6,6 +6,7 @@
 import type { PullRequestSynchronizeEvent as PullRequestSynchronizeEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -31,5 +32,5 @@ export type PullRequestSynchronizeEvent = PullRequestSynchronizeEventOctokit;
 export function isPullRequestSynchronizeEvent(
   value: unknown,
 ): value is PullRequestSynchronizeEvent {
-  return PullRequestSynchronizeEventSchema.safeParse(value).success;
+  return matchesSchema(PullRequestSynchronizeEventSchema, value);
 }

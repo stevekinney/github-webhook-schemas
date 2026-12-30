@@ -6,6 +6,7 @@
 import type { Installation as InstallationOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
 import { UserSchema } from './user.js';
 
 export const InstallationSchema = z.object({
@@ -131,5 +132,5 @@ export const InstallationSchema = z.object({
 export type Installation = InstallationOctokit;
 
 export function isInstallation(value: unknown): value is Installation {
-  return InstallationSchema.safeParse(value).success;
+  return matchesSchema(InstallationSchema, value);
 }

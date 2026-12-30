@@ -6,6 +6,7 @@
 import type { GithubAppAuthorizationRevokedEvent as GithubAppAuthorizationRevokedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import { UserSchema } from './shared/index.js';
 
 export const GithubAppAuthorizationRevokedEventSchema = z.object({
@@ -19,5 +20,5 @@ export type GithubAppAuthorizationRevokedEvent =
 export function isGithubAppAuthorizationRevokedEvent(
   value: unknown,
 ): value is GithubAppAuthorizationRevokedEvent {
-  return GithubAppAuthorizationRevokedEventSchema.safeParse(value).success;
+  return matchesSchema(GithubAppAuthorizationRevokedEventSchema, value);
 }

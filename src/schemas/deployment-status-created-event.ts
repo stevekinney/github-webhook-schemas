@@ -6,6 +6,7 @@
 import type { DeploymentStatusCreatedEvent as DeploymentStatusCreatedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   AppSchema,
   DeploymentSchema,
@@ -90,5 +91,5 @@ export type DeploymentStatusCreatedEvent = DeploymentStatusCreatedEventOctokit;
 export function isDeploymentStatusCreatedEvent(
   value: unknown,
 ): value is DeploymentStatusCreatedEvent {
-  return DeploymentStatusCreatedEventSchema.safeParse(value).success;
+  return matchesSchema(DeploymentStatusCreatedEventSchema, value);
 }

@@ -6,6 +6,7 @@
 import type { InstallationRepositoriesRemovedEvent as InstallationRepositoriesRemovedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import { InstallationSchema, UserSchema } from './shared/index.js';
 
 export const InstallationRepositoriesRemovedEventSchema = z.object({
@@ -32,5 +33,5 @@ export type InstallationRepositoriesRemovedEvent =
 export function isInstallationRepositoriesRemovedEvent(
   value: unknown,
 ): value is InstallationRepositoriesRemovedEvent {
-  return InstallationRepositoriesRemovedEventSchema.safeParse(value).success;
+  return matchesSchema(InstallationRepositoriesRemovedEventSchema, value);
 }

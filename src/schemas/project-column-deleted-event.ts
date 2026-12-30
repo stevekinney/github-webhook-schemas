@@ -6,6 +6,7 @@
 import type { ProjectColumnDeletedEvent as ProjectColumnDeletedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -28,5 +29,5 @@ export type ProjectColumnDeletedEvent = ProjectColumnDeletedEventOctokit;
 export function isProjectColumnDeletedEvent(
   value: unknown,
 ): value is ProjectColumnDeletedEvent {
-  return ProjectColumnDeletedEventSchema.safeParse(value).success;
+  return matchesSchema(ProjectColumnDeletedEventSchema, value);
 }

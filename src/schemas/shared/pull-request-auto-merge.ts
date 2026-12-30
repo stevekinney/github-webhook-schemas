@@ -6,6 +6,7 @@
 import type { PullRequestAutoMerge as PullRequestAutoMergeOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
 import { UserSchema } from './user.js';
 
 export const PullRequestAutoMergeSchema = z.object({
@@ -18,5 +19,5 @@ export const PullRequestAutoMergeSchema = z.object({
 export type PullRequestAutoMerge = PullRequestAutoMergeOctokit;
 
 export function isPullRequestAutoMerge(value: unknown): value is PullRequestAutoMerge {
-  return PullRequestAutoMergeSchema.safeParse(value).success;
+  return matchesSchema(PullRequestAutoMergeSchema, value);
 }

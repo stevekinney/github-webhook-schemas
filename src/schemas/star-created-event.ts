@@ -6,6 +6,7 @@
 import type { StarCreatedEvent as StarCreatedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -25,5 +26,5 @@ export const StarCreatedEventSchema = z.object({
 export type StarCreatedEvent = StarCreatedEventOctokit;
 
 export function isStarCreatedEvent(value: unknown): value is StarCreatedEvent {
-  return StarCreatedEventSchema.safeParse(value).success;
+  return matchesSchema(StarCreatedEventSchema, value);
 }

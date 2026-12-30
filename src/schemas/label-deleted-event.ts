@@ -6,6 +6,7 @@
 import type { LabelDeletedEvent as LabelDeletedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   LabelSchema,
@@ -26,5 +27,5 @@ export const LabelDeletedEventSchema = z.object({
 export type LabelDeletedEvent = LabelDeletedEventOctokit;
 
 export function isLabelDeletedEvent(value: unknown): value is LabelDeletedEvent {
-  return LabelDeletedEventSchema.safeParse(value).success;
+  return matchesSchema(LabelDeletedEventSchema, value);
 }

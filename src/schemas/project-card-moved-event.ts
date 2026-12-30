@@ -6,6 +6,7 @@
 import type { ProjectCardMovedEvent as ProjectCardMovedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -37,5 +38,5 @@ export const ProjectCardMovedEventSchema = z.object({
 export type ProjectCardMovedEvent = ProjectCardMovedEventOctokit;
 
 export function isProjectCardMovedEvent(value: unknown): value is ProjectCardMovedEvent {
-  return ProjectCardMovedEventSchema.safeParse(value).success;
+  return matchesSchema(ProjectCardMovedEventSchema, value);
 }

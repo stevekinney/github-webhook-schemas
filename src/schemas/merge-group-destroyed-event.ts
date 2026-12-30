@@ -6,6 +6,7 @@
 import type { MergeGroupDestroyedEvent as MergeGroupDestroyedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -47,5 +48,5 @@ export type MergeGroupDestroyedEvent = MergeGroupDestroyedEventOctokit;
 export function isMergeGroupDestroyedEvent(
   value: unknown,
 ): value is MergeGroupDestroyedEvent {
-  return MergeGroupDestroyedEventSchema.safeParse(value).success;
+  return matchesSchema(MergeGroupDestroyedEventSchema, value);
 }

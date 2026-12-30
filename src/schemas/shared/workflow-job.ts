@@ -6,6 +6,7 @@
 import type { WorkflowJob as WorkflowJobOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
 import { WorkflowStepCompletedSchema } from './workflow-step-completed.js';
 import { WorkflowStepInProgressSchema } from './workflow-step-in-progress.js';
 import { WorkflowStepQueuedSchema } from './workflow-step-queued.js';
@@ -57,5 +58,5 @@ export const WorkflowJobSchema = z.object({
 export type WorkflowJob = WorkflowJobOctokit;
 
 export function isWorkflowJob(value: unknown): value is WorkflowJob {
-  return WorkflowJobSchema.safeParse(value).success;
+  return matchesSchema(WorkflowJobSchema, value);
 }

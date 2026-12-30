@@ -6,6 +6,8 @@
 import type { Label as LabelOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
+
 export const LabelSchema = z.object({
   id: z.number(),
   node_id: z.string(),
@@ -19,5 +21,5 @@ export const LabelSchema = z.object({
 export type Label = LabelOctokit;
 
 export function isLabel(value: unknown): value is Label {
-  return LabelSchema.safeParse(value).success;
+  return matchesSchema(LabelSchema, value);
 }

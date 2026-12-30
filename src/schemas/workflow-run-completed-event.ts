@@ -6,6 +6,7 @@
 import type { WorkflowRunCompletedEvent as WorkflowRunCompletedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -43,5 +44,5 @@ export type WorkflowRunCompletedEvent = WorkflowRunCompletedEventOctokit;
 export function isWorkflowRunCompletedEvent(
   value: unknown,
 ): value is WorkflowRunCompletedEvent {
-  return WorkflowRunCompletedEventSchema.safeParse(value).success;
+  return matchesSchema(WorkflowRunCompletedEventSchema, value);
 }

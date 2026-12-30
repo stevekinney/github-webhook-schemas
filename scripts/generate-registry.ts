@@ -237,6 +237,8 @@ import type {
 } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from './matches-schema.js';
+
 ${schemaImports}
 
 export type { WebhookEvent, WebhookEventMap, WebhookEventName, WebhookEvents };
@@ -299,7 +301,7 @@ export function isWebhookEventName(value: unknown): value is WebhookEventName {
 
 export function isWebhookEvent(value: unknown): value is WebhookEvent {
   for (const schema of allEventSchemas) {
-    if (schema.safeParse(value).success) {
+    if (matchesSchema(schema, value)) {
       return true;
     }
   }

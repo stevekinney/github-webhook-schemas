@@ -6,6 +6,8 @@
 import type { Link as LinkOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
+
 export const LinkSchema = z.object({
   href: z.string(),
 }) satisfies z.ZodType<LinkOctokit>;
@@ -13,5 +15,5 @@ export const LinkSchema = z.object({
 export type Link = LinkOctokit;
 
 export function isLink(value: unknown): value is Link {
-  return LinkSchema.safeParse(value).success;
+  return matchesSchema(LinkSchema, value);
 }

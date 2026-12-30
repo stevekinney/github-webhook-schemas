@@ -6,6 +6,7 @@
 import type { SponsorshipPendingTierChangeEvent as SponsorshipPendingTierChangeEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import { SponsorshipTierSchema, UserSchema } from './shared/index.js';
 
 export const SponsorshipPendingTierChangeEventSchema = z.object({
@@ -32,5 +33,5 @@ export type SponsorshipPendingTierChangeEvent = SponsorshipPendingTierChangeEven
 export function isSponsorshipPendingTierChangeEvent(
   value: unknown,
 ): value is SponsorshipPendingTierChangeEvent {
-  return SponsorshipPendingTierChangeEventSchema.safeParse(value).success;
+  return matchesSchema(SponsorshipPendingTierChangeEventSchema, value);
 }

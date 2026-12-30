@@ -6,6 +6,7 @@
 import type { DeploymentReviewRequestedEvent as DeploymentReviewRequestedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -66,5 +67,5 @@ export type DeploymentReviewRequestedEvent = DeploymentReviewRequestedEventOctok
 export function isDeploymentReviewRequestedEvent(
   value: unknown,
 ): value is DeploymentReviewRequestedEvent {
-  return DeploymentReviewRequestedEventSchema.safeParse(value).success;
+  return matchesSchema(DeploymentReviewRequestedEventSchema, value);
 }

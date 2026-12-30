@@ -6,6 +6,7 @@
 import type { ProjectCardCreatedEvent as ProjectCardCreatedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -28,5 +29,5 @@ export type ProjectCardCreatedEvent = ProjectCardCreatedEventOctokit;
 export function isProjectCardCreatedEvent(
   value: unknown,
 ): value is ProjectCardCreatedEvent {
-  return ProjectCardCreatedEventSchema.safeParse(value).success;
+  return matchesSchema(ProjectCardCreatedEventSchema, value);
 }

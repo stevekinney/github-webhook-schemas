@@ -6,6 +6,8 @@
 import type { InstallationLite as InstallationLiteOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
+
 export const InstallationLiteSchema = z.object({
   id: z.number(),
   node_id: z.string(),
@@ -14,5 +16,5 @@ export const InstallationLiteSchema = z.object({
 export type InstallationLite = InstallationLiteOctokit;
 
 export function isInstallationLite(value: unknown): value is InstallationLite {
-  return InstallationLiteSchema.safeParse(value).success;
+  return matchesSchema(InstallationLiteSchema, value);
 }

@@ -6,6 +6,7 @@
 import type { DependabotAlert as DependabotAlertOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
 import { DependabotAlertPackageSchema } from './dependabot-alert-package.js';
 import { SecurityAdvisoryCvssSchema } from './security-advisory-cvss.js';
 import { SecurityAdvisoryCwesSchema } from './security-advisory-cwes.js';
@@ -103,5 +104,5 @@ export const DependabotAlertSchema = z.object({
 export type DependabotAlert = DependabotAlertOctokit;
 
 export function isDependabotAlert(value: unknown): value is DependabotAlert {
-  return DependabotAlertSchema.safeParse(value).success;
+  return matchesSchema(DependabotAlertSchema, value);
 }

@@ -6,6 +6,8 @@
 import type { Committer as CommitterOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
+
 export const CommitterSchema = z.object({
   name: z.string(),
   email: z.string().nullable(),
@@ -16,5 +18,5 @@ export const CommitterSchema = z.object({
 export type Committer = CommitterOctokit;
 
 export function isCommitter(value: unknown): value is Committer {
-  return CommitterSchema.safeParse(value).success;
+  return matchesSchema(CommitterSchema, value);
 }

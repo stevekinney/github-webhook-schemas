@@ -6,6 +6,7 @@
 import type { CheckRunPullRequest as CheckRunPullRequestOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
 import { RepoRefSchema } from './repo-ref.js';
 
 export const CheckRunPullRequestSchema = z.object({
@@ -27,5 +28,5 @@ export const CheckRunPullRequestSchema = z.object({
 export type CheckRunPullRequest = CheckRunPullRequestOctokit;
 
 export function isCheckRunPullRequest(value: unknown): value is CheckRunPullRequest {
-  return CheckRunPullRequestSchema.safeParse(value).success;
+  return matchesSchema(CheckRunPullRequestSchema, value);
 }

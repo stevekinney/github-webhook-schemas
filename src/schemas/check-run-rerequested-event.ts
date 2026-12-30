@@ -6,6 +6,7 @@
 import type { CheckRunRerequestedEvent as CheckRunRerequestedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   AppSchema,
   CheckRunDeploymentSchema,
@@ -94,5 +95,5 @@ export type CheckRunRerequestedEvent = CheckRunRerequestedEventOctokit;
 export function isCheckRunRerequestedEvent(
   value: unknown,
 ): value is CheckRunRerequestedEvent {
-  return CheckRunRerequestedEventSchema.safeParse(value).success;
+  return matchesSchema(CheckRunRerequestedEventSchema, value);
 }

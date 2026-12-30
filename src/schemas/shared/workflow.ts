@@ -6,6 +6,8 @@
 import type { Workflow as WorkflowOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
+
 export const WorkflowSchema = z.object({
   badge_url: z.string(),
   created_at: z.string(),
@@ -22,5 +24,5 @@ export const WorkflowSchema = z.object({
 export type Workflow = WorkflowOctokit;
 
 export function isWorkflow(value: unknown): value is Workflow {
-  return WorkflowSchema.safeParse(value).success;
+  return matchesSchema(WorkflowSchema, value);
 }

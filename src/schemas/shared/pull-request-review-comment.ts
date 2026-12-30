@@ -6,6 +6,7 @@
 import type { PullRequestReviewComment as PullRequestReviewCommentOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
 import { LinkSchema } from './link.js';
 import { ReactionsSchema } from './reactions.js';
 import { UserSchema } from './user.js';
@@ -58,5 +59,5 @@ export type PullRequestReviewComment = PullRequestReviewCommentOctokit;
 export function isPullRequestReviewComment(
   value: unknown,
 ): value is PullRequestReviewComment {
-  return PullRequestReviewCommentSchema.safeParse(value).success;
+  return matchesSchema(PullRequestReviewCommentSchema, value);
 }

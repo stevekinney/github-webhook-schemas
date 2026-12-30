@@ -6,6 +6,8 @@
 import type { AlertInstance as AlertInstanceOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
+
 export const AlertInstanceSchema = z.object({
   ref: z.string(),
   analysis_key: z.string(),
@@ -32,5 +34,5 @@ export const AlertInstanceSchema = z.object({
 export type AlertInstance = AlertInstanceOctokit;
 
 export function isAlertInstance(value: unknown): value is AlertInstance {
-  return AlertInstanceSchema.safeParse(value).success;
+  return matchesSchema(AlertInstanceSchema, value);
 }

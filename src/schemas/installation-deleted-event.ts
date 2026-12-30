@@ -6,6 +6,7 @@
 import type { InstallationDeletedEvent as InstallationDeletedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import { InstallationSchema, UserSchema } from './shared/index.js';
 
 export const InstallationDeletedEventSchema = z.object({
@@ -31,5 +32,5 @@ export type InstallationDeletedEvent = InstallationDeletedEventOctokit;
 export function isInstallationDeletedEvent(
   value: unknown,
 ): value is InstallationDeletedEvent {
-  return InstallationDeletedEventSchema.safeParse(value).success;
+  return matchesSchema(InstallationDeletedEventSchema, value);
 }

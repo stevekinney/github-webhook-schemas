@@ -6,6 +6,7 @@
 import type { BranchProtectionRuleDeletedEvent as BranchProtectionRuleDeletedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   BranchProtectionRuleSchema,
   InstallationLiteSchema,
@@ -28,5 +29,5 @@ export type BranchProtectionRuleDeletedEvent = BranchProtectionRuleDeletedEventO
 export function isBranchProtectionRuleDeletedEvent(
   value: unknown,
 ): value is BranchProtectionRuleDeletedEvent {
-  return BranchProtectionRuleDeletedEventSchema.safeParse(value).success;
+  return matchesSchema(BranchProtectionRuleDeletedEventSchema, value);
 }

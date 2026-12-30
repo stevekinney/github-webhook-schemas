@@ -6,6 +6,7 @@
 import type { CodeScanningAlertAppearedInBranchEvent as CodeScanningAlertAppearedInBranchEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   AlertInstanceSchema,
   GitHubOrgSchema,
@@ -65,5 +66,5 @@ export type CodeScanningAlertAppearedInBranchEvent =
 export function isCodeScanningAlertAppearedInBranchEvent(
   value: unknown,
 ): value is CodeScanningAlertAppearedInBranchEvent {
-  return CodeScanningAlertAppearedInBranchEventSchema.safeParse(value).success;
+  return matchesSchema(CodeScanningAlertAppearedInBranchEventSchema, value);
 }

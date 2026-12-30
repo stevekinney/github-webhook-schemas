@@ -6,6 +6,7 @@
 import type { PushEvent as PushEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   CommitSchema,
   CommitterSchema,
@@ -36,5 +37,5 @@ export const PushEventSchema = z.object({
 export type PushEvent = PushEventOctokit;
 
 export function isPushEvent(value: unknown): value is PushEvent {
-  return PushEventSchema.safeParse(value).success;
+  return matchesSchema(PushEventSchema, value);
 }

@@ -6,6 +6,8 @@
 import type { PackageNPMMetadata as PackageNPMMetadataOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
+
 export const PackageNPMMetadataSchema = z.object({
   name: z.string().optional(),
   version: z.string().optional(),
@@ -49,5 +51,5 @@ export const PackageNPMMetadataSchema = z.object({
 export type PackageNPMMetadata = PackageNPMMetadataOctokit;
 
 export function isPackageNPMMetadata(value: unknown): value is PackageNPMMetadata {
-  return PackageNPMMetadataSchema.safeParse(value).success;
+  return matchesSchema(PackageNPMMetadataSchema, value);
 }

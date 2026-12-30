@@ -6,6 +6,8 @@
 import type { Reactions as ReactionsOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
+
 export const ReactionsSchema = z.object({
   url: z.string(),
   total_count: z.number(),
@@ -22,5 +24,5 @@ export const ReactionsSchema = z.object({
 export type Reactions = ReactionsOctokit;
 
 export function isReactions(value: unknown): value is Reactions {
-  return ReactionsSchema.safeParse(value).success;
+  return matchesSchema(ReactionsSchema, value);
 }

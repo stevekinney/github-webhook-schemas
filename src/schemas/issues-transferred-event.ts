@@ -6,6 +6,7 @@
 import type { IssuesTransferredEvent as IssuesTransferredEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   IssueSchema,
@@ -32,5 +33,5 @@ export type IssuesTransferredEvent = IssuesTransferredEventOctokit;
 export function isIssuesTransferredEvent(
   value: unknown,
 ): value is IssuesTransferredEvent {
-  return IssuesTransferredEventSchema.safeParse(value).success;
+  return matchesSchema(IssuesTransferredEventSchema, value);
 }

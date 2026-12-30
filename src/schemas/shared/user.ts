@@ -6,6 +6,8 @@
 import type { User as UserOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
+
 export const UserSchema = z.object({
   login: z.string(),
   id: z.number(),
@@ -32,5 +34,5 @@ export const UserSchema = z.object({
 export type User = UserOctokit;
 
 export function isUser(value: unknown): value is User {
-  return UserSchema.safeParse(value).success;
+  return matchesSchema(UserSchema, value);
 }

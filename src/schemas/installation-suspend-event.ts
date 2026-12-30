@@ -6,6 +6,7 @@
 import type { InstallationSuspendEvent as InstallationSuspendEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import { InstallationSchema, UserSchema } from './shared/index.js';
 
 export const InstallationSuspendEventSchema = z.object({
@@ -36,5 +37,5 @@ export type InstallationSuspendEvent = InstallationSuspendEventOctokit;
 export function isInstallationSuspendEvent(
   value: unknown,
 ): value is InstallationSuspendEvent {
-  return InstallationSuspendEventSchema.safeParse(value).success;
+  return matchesSchema(InstallationSuspendEventSchema, value);
 }

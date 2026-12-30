@@ -6,6 +6,7 @@
 import type { Discussion as DiscussionOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
 import { DiscussionCategorySchema } from './discussion-category.js';
 import { ReactionsSchema } from './reactions.js';
 import { UserSchema } from './user.js';
@@ -45,5 +46,5 @@ export const DiscussionSchema = z.object({
 export type Discussion = DiscussionOctokit;
 
 export function isDiscussion(value: unknown): value is Discussion {
-  return DiscussionSchema.safeParse(value).success;
+  return matchesSchema(DiscussionSchema, value);
 }

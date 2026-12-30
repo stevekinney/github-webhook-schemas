@@ -6,6 +6,7 @@
 import type { IssueCommentDeletedEvent as IssueCommentDeletedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   IssueCommentSchema,
@@ -38,5 +39,5 @@ export type IssueCommentDeletedEvent = IssueCommentDeletedEventOctokit;
 export function isIssueCommentDeletedEvent(
   value: unknown,
 ): value is IssueCommentDeletedEvent {
-  return IssueCommentDeletedEventSchema.safeParse(value).success;
+  return matchesSchema(IssueCommentDeletedEventSchema, value);
 }

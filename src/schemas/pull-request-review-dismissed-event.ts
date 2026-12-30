@@ -6,6 +6,7 @@
 import type { PullRequestReviewDismissedEvent as PullRequestReviewDismissedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -34,5 +35,5 @@ export type PullRequestReviewDismissedEvent = PullRequestReviewDismissedEventOct
 export function isPullRequestReviewDismissedEvent(
   value: unknown,
 ): value is PullRequestReviewDismissedEvent {
-  return PullRequestReviewDismissedEventSchema.safeParse(value).success;
+  return matchesSchema(PullRequestReviewDismissedEventSchema, value);
 }

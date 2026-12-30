@@ -6,6 +6,7 @@
 import type { TeamCreatedEvent as TeamCreatedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -26,5 +27,5 @@ export const TeamCreatedEventSchema = z.object({
 export type TeamCreatedEvent = TeamCreatedEventOctokit;
 
 export function isTeamCreatedEvent(value: unknown): value is TeamCreatedEvent {
-  return TeamCreatedEventSchema.safeParse(value).success;
+  return matchesSchema(TeamCreatedEventSchema, value);
 }

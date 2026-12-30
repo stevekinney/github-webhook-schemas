@@ -6,6 +6,7 @@
 import type { InstallationTargetRenamedEvent as InstallationTargetRenamedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -78,5 +79,5 @@ export type InstallationTargetRenamedEvent = InstallationTargetRenamedEventOctok
 export function isInstallationTargetRenamedEvent(
   value: unknown,
 ): value is InstallationTargetRenamedEvent {
-  return InstallationTargetRenamedEventSchema.safeParse(value).success;
+  return matchesSchema(InstallationTargetRenamedEventSchema, value);
 }

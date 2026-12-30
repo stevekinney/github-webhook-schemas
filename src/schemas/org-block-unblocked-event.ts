@@ -6,6 +6,7 @@
 import type { OrgBlockUnblockedEvent as OrgBlockUnblockedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -25,5 +26,5 @@ export type OrgBlockUnblockedEvent = OrgBlockUnblockedEventOctokit;
 export function isOrgBlockUnblockedEvent(
   value: unknown,
 ): value is OrgBlockUnblockedEvent {
-  return OrgBlockUnblockedEventSchema.safeParse(value).success;
+  return matchesSchema(OrgBlockUnblockedEventSchema, value);
 }

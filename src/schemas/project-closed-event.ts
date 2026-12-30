@@ -6,6 +6,7 @@
 import type { ProjectClosedEvent as ProjectClosedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -26,5 +27,5 @@ export const ProjectClosedEventSchema = z.object({
 export type ProjectClosedEvent = ProjectClosedEventOctokit;
 
 export function isProjectClosedEvent(value: unknown): value is ProjectClosedEvent {
-  return ProjectClosedEventSchema.safeParse(value).success;
+  return matchesSchema(ProjectClosedEventSchema, value);
 }

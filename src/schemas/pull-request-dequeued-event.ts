@@ -6,6 +6,7 @@
 import type { PullRequestDequeuedEvent as PullRequestDequeuedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -30,5 +31,5 @@ export type PullRequestDequeuedEvent = PullRequestDequeuedEventOctokit;
 export function isPullRequestDequeuedEvent(
   value: unknown,
 ): value is PullRequestDequeuedEvent {
-  return PullRequestDequeuedEventSchema.safeParse(value).success;
+  return matchesSchema(PullRequestDequeuedEventSchema, value);
 }

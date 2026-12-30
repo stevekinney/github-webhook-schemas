@@ -6,6 +6,7 @@
 import type { CheckSuiteRequestedEvent as CheckSuiteRequestedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   AppSchema,
   CheckRunPullRequestSchema,
@@ -66,5 +67,5 @@ export type CheckSuiteRequestedEvent = CheckSuiteRequestedEventOctokit;
 export function isCheckSuiteRequestedEvent(
   value: unknown,
 ): value is CheckSuiteRequestedEvent {
-  return CheckSuiteRequestedEventSchema.safeParse(value).success;
+  return matchesSchema(CheckSuiteRequestedEventSchema, value);
 }

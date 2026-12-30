@@ -6,6 +6,7 @@
 import type { SecretScanningAlertReopenedEvent as SecretScanningAlertReopenedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -33,5 +34,5 @@ export type SecretScanningAlertReopenedEvent = SecretScanningAlertReopenedEventO
 export function isSecretScanningAlertReopenedEvent(
   value: unknown,
 ): value is SecretScanningAlertReopenedEvent {
-  return SecretScanningAlertReopenedEventSchema.safeParse(value).success;
+  return matchesSchema(SecretScanningAlertReopenedEventSchema, value);
 }

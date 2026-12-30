@@ -6,6 +6,7 @@
 import type { InstallationNewPermissionsAcceptedEvent as InstallationNewPermissionsAcceptedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import { InstallationSchema, UserSchema } from './shared/index.js';
 
 export const InstallationNewPermissionsAcceptedEventSchema = z.object({
@@ -32,5 +33,5 @@ export type InstallationNewPermissionsAcceptedEvent =
 export function isInstallationNewPermissionsAcceptedEvent(
   value: unknown,
 ): value is InstallationNewPermissionsAcceptedEvent {
-  return InstallationNewPermissionsAcceptedEventSchema.safeParse(value).success;
+  return matchesSchema(InstallationNewPermissionsAcceptedEventSchema, value);
 }

@@ -6,6 +6,7 @@
 import type { StatusEvent as StatusEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   CommitterSchema,
   InstallationLiteSchema,
@@ -104,5 +105,5 @@ export const StatusEventSchema = z.object({
 export type StatusEvent = StatusEventOctokit;
 
 export function isStatusEvent(value: unknown): value is StatusEvent {
-  return StatusEventSchema.safeParse(value).success;
+  return matchesSchema(StatusEventSchema, value);
 }

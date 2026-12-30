@@ -6,6 +6,7 @@
 import type { WatchStartedEvent as WatchStartedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -24,5 +25,5 @@ export const WatchStartedEventSchema = z.object({
 export type WatchStartedEvent = WatchStartedEventOctokit;
 
 export function isWatchStartedEvent(value: unknown): value is WatchStartedEvent {
-  return WatchStartedEventSchema.safeParse(value).success;
+  return matchesSchema(WatchStartedEventSchema, value);
 }

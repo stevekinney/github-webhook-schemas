@@ -6,6 +6,7 @@
 import type { IssuesReopenedEvent as IssuesReopenedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   IssueSchema,
@@ -30,5 +31,5 @@ export const IssuesReopenedEventSchema = z.object({
 export type IssuesReopenedEvent = IssuesReopenedEventOctokit;
 
 export function isIssuesReopenedEvent(value: unknown): value is IssuesReopenedEvent {
-  return IssuesReopenedEventSchema.safeParse(value).success;
+  return matchesSchema(IssuesReopenedEventSchema, value);
 }

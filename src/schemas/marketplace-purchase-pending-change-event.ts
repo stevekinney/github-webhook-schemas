@@ -6,6 +6,7 @@
 import type { MarketplacePurchasePendingChangeEvent as MarketplacePurchasePendingChangeEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import { MarketplacePurchaseSchema } from './shared/index.js';
 
 export const MarketplacePurchasePendingChangeEventSchema = z.object({
@@ -45,5 +46,5 @@ export type MarketplacePurchasePendingChangeEvent =
 export function isMarketplacePurchasePendingChangeEvent(
   value: unknown,
 ): value is MarketplacePurchasePendingChangeEvent {
-  return MarketplacePurchasePendingChangeEventSchema.safeParse(value).success;
+  return matchesSchema(MarketplacePurchasePendingChangeEventSchema, value);
 }

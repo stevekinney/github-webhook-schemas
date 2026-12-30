@@ -6,6 +6,7 @@
 import type { ProjectsV2ItemConvertedEvent as ProjectsV2ItemConvertedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -36,5 +37,5 @@ export type ProjectsV2ItemConvertedEvent = ProjectsV2ItemConvertedEventOctokit;
 export function isProjectsV2ItemConvertedEvent(
   value: unknown,
 ): value is ProjectsV2ItemConvertedEvent {
-  return ProjectsV2ItemConvertedEventSchema.safeParse(value).success;
+  return matchesSchema(ProjectsV2ItemConvertedEventSchema, value);
 }

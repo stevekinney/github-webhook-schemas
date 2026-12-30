@@ -6,6 +6,7 @@
 import type { ProjectCard as ProjectCardOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
 import { UserSchema } from './user.js';
 
 export const ProjectCardSchema = z.object({
@@ -27,5 +28,5 @@ export const ProjectCardSchema = z.object({
 export type ProjectCard = ProjectCardOctokit;
 
 export function isProjectCard(value: unknown): value is ProjectCard {
-  return ProjectCardSchema.safeParse(value).success;
+  return matchesSchema(ProjectCardSchema, value);
 }

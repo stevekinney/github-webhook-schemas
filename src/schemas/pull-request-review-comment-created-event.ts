@@ -6,6 +6,7 @@
 import type { PullRequestReviewCommentCreatedEvent as PullRequestReviewCommentCreatedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   LabelSchema,
@@ -109,5 +110,5 @@ export type PullRequestReviewCommentCreatedEvent =
 export function isPullRequestReviewCommentCreatedEvent(
   value: unknown,
 ): value is PullRequestReviewCommentCreatedEvent {
-  return PullRequestReviewCommentCreatedEventSchema.safeParse(value).success;
+  return matchesSchema(PullRequestReviewCommentCreatedEventSchema, value);
 }

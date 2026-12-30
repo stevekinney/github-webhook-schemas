@@ -6,6 +6,8 @@
 import type { WorkflowStepQueued as WorkflowStepQueuedOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
+
 export const WorkflowStepQueuedSchema = z.object({
   name: z.string(),
   status: z.literal('queued'),
@@ -18,5 +20,5 @@ export const WorkflowStepQueuedSchema = z.object({
 export type WorkflowStepQueued = WorkflowStepQueuedOctokit;
 
 export function isWorkflowStepQueued(value: unknown): value is WorkflowStepQueued {
-  return WorkflowStepQueuedSchema.safeParse(value).success;
+  return matchesSchema(WorkflowStepQueuedSchema, value);
 }

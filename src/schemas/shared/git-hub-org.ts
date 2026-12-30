@@ -6,6 +6,8 @@
 import type { GitHubOrg as GitHubOrgOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
+
 export const GitHubOrgSchema = z.object({
   login: z.literal('github'),
   id: z.literal(9919),
@@ -32,5 +34,5 @@ export const GitHubOrgSchema = z.object({
 export type GitHubOrg = GitHubOrgOctokit;
 
 export function isGitHubOrg(value: unknown): value is GitHubOrg {
-  return GitHubOrgSchema.safeParse(value).success;
+  return matchesSchema(GitHubOrgSchema, value);
 }

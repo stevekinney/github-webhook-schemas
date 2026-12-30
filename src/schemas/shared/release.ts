@@ -6,6 +6,7 @@
 import type { Release as ReleaseOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
 import { ReactionsSchema } from './reactions.js';
 import { ReleaseAssetSchema } from './release-asset.js';
 import { UserSchema } from './user.js';
@@ -37,5 +38,5 @@ export const ReleaseSchema = z.object({
 export type Release = ReleaseOctokit;
 
 export function isRelease(value: unknown): value is Release {
-  return ReleaseSchema.safeParse(value).success;
+  return matchesSchema(ReleaseSchema, value);
 }

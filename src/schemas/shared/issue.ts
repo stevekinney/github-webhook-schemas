@@ -6,6 +6,7 @@
 import type { Issue as IssueOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../../matches-schema.js';
 import { AppSchema } from './app.js';
 import { LabelSchema } from './label.js';
 import { MilestoneSchema } from './milestone.js';
@@ -72,5 +73,5 @@ export const IssueSchema = z.object({
 export type Issue = IssueOctokit;
 
 export function isIssue(value: unknown): value is Issue {
-  return IssueSchema.safeParse(value).success;
+  return matchesSchema(IssueSchema, value);
 }

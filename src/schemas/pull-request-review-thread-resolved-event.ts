@@ -6,6 +6,7 @@
 import type { PullRequestReviewThreadResolvedEvent as PullRequestReviewThreadResolvedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   InstallationLiteSchema,
   OrganizationSchema,
@@ -34,5 +35,5 @@ export type PullRequestReviewThreadResolvedEvent =
 export function isPullRequestReviewThreadResolvedEvent(
   value: unknown,
 ): value is PullRequestReviewThreadResolvedEvent {
-  return PullRequestReviewThreadResolvedEventSchema.safeParse(value).success;
+  return matchesSchema(PullRequestReviewThreadResolvedEventSchema, value);
 }

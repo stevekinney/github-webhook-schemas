@@ -6,6 +6,7 @@
 import type { CustomPropertyValuesUpdatedEvent as CustomPropertyValuesUpdatedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import { matchesSchema } from '../matches-schema.js';
 import {
   CustomPropertyValueSchema,
   InstallationLiteSchema,
@@ -29,5 +30,5 @@ export type CustomPropertyValuesUpdatedEvent = CustomPropertyValuesUpdatedEventO
 export function isCustomPropertyValuesUpdatedEvent(
   value: unknown,
 ): value is CustomPropertyValuesUpdatedEvent {
-  return CustomPropertyValuesUpdatedEventSchema.safeParse(value).success;
+  return matchesSchema(CustomPropertyValuesUpdatedEventSchema, value);
 }
