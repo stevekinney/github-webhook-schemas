@@ -15,7 +15,11 @@ import {
   type WebhookRouteEvent,
   type WebhookRouter,
 } from './registry.js';
-import { isPullRequestOpenedEvent, isRepository } from './schemas/index.js';
+import {
+  isCheckSuiteCompletedEvent,
+  isPullRequestOpenedEvent,
+  isRepository,
+} from './schemas/index.js';
 
 describe('registry', () => {
   it('normalizes missing repository properties on personal repositories, including nested pull request repositories', () => {
@@ -34,6 +38,27 @@ describe('registry', () => {
     expect(parsed.repository.custom_properties).toEqual({});
     expect(parsed.pull_request.base.repo.custom_properties).toEqual({});
     expect(parsed.pull_request.head.repo?.custom_properties).toEqual({});
+  });
+
+  it('routes skipped check suites without accepting unknown conclusions', () => {
+    const payload = createCheckSuiteCompletedEvent({
+      check_suite: { conclusion: 'skipped' },
+    });
+    const conclusions: unknown[] = [];
+    const route = createGithubWebhookRouter({
+      checkSuiteCompleted(value) {
+        conclusions.push(value.check_suite.conclusion);
+      },
+    });
+    route(payload);
+    expect(conclusions).toEqual(['skipped']);
+    expect(isCheckSuiteCompletedEvent(payload)).toBe(true);
+    expect(isWebhookEvent(payload)).toBe(true);
+    const malformed = {
+      ...payload,
+      check_suite: { ...payload.check_suite, conclusion: 'unknown' },
+    };
+    expect(schemas.get('check_suite').safeParse(malformed).success).toBe(false);
   });
 
   it('accepts check suites without custom properties but rejects malformed values', () => {

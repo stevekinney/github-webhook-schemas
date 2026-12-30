@@ -3,6 +3,7 @@
  * DO NOT MODIFY - regenerate with: bun run scripts/generate-fixtures.ts
  */
 
+import type { CheckSuiteCompletedEvent as OctokitCompleted } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
 import type * as SchemaTypes from '../schemas/index.js';
@@ -224,6 +225,10 @@ export function createCheckRunRerequestedEvent(
   );
 }
 
+export function createCheckSuiteCompletedEvent(
+  overrides: DeepPartial<SchemaTypes.CheckSuiteCompletedEvent>,
+): SchemaTypes.CheckSuiteCompletedEvent;
+export function createCheckSuiteCompletedEvent(): OctokitCompleted;
 export function createCheckSuiteCompletedEvent(
   overrides: DeepPartial<SchemaTypes.CheckSuiteCompletedEvent> = {},
 ): SchemaTypes.CheckSuiteCompletedEvent {

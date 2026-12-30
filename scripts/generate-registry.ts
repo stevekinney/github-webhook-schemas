@@ -229,14 +229,14 @@ function renderFile(grouped: Map<WebhookEventName, SchemaEntry[]>): string {
  * DO NOT MODIFY - regenerate with: bun run scripts/generate-registry.ts
  */
 
+import { z } from 'zod';
+
 import type {
   WebhookEvent,
   WebhookEventMap,
   WebhookEventName,
   WebhookEvents,
-} from '@octokit/webhooks-types';
-import { z } from 'zod';
-
+} from './event-types.js';
 import { matchesSchema } from './matches-schema.js';
 
 ${schemaImports}

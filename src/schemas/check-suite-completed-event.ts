@@ -3,9 +3,9 @@
  * DO NOT MODIFY - regenerate with: bun run generate:schemas
  */
 
-import type { CheckSuiteCompletedEvent as CheckSuiteCompletedEventOctokit } from '@octokit/webhooks-types';
 import { z } from 'zod';
 
+import type { CheckSuiteCompletedEvent as CheckSuiteCompletedEventOctokit } from '../event-types.js';
 import { matchesSchema } from '../matches-schema.js';
 import {
   AppSchema,
@@ -41,6 +41,7 @@ export const CheckSuiteCompletedEventSchema = z.object({
         z.literal('timed_out'),
         z.literal('action_required'),
         z.literal('stale'),
+        z.literal('skipped'),
       ])
       .nullable(),
     url: z.string(),
