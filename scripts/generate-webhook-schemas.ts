@@ -546,7 +546,7 @@ async function generateEventSchemas(sourceFile: SourceFile): Promise<string[]> {
 
 ${imports.join('\n')}
 
-import type { ${eventName} as ${eventName}Octokit } from '@octokit/webhooks-types';
+import type { ${eventName} as ${eventName}Octokit } from '${eventName === 'CheckSuiteCompletedEvent' ? '../event-types.js' : '@octokit/webhooks-types'}';
 
 export const ${eventName}Schema = ${schemaCode} satisfies z.ZodType<${eventName}Octokit>;
 
@@ -692,6 +692,16 @@ async function main() {
   });
 
   const sourceFile = project.addSourceFileAtPath(SCHEMA_PATH);
+
+  // Match the delivered check_suite.completed contract in event-types.ts.
+  // Change the in-memory model only, leaving Octokit's declarations intact.
+  const conclusion = sourceFile
+    .getInterfaceOrThrow('CheckSuiteCompletedEvent')
+    .getPropertyOrThrow('check_suite')
+    .getTypeNodeOrThrow()
+    .asKindOrThrow(SyntaxKind.TypeLiteral)
+    .getPropertyOrThrow('conclusion');
+  conclusion.setType(conclusion.getTypeNodeOrThrow().getText() + ' | "skipped"');
 
   // Build interface and type alias maps
   console.log('Parsing schema...');
